@@ -1,0 +1,349 @@
+/* PrivateChat.css - Cleaned and fixed version */
+
+/* ——— CHAT CONTAINER ——— */
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #0F0F0F;
+}
+
+/* ——— CHAT HEADER ——— */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 1rem 1.2rem;
+  background-color: #121212;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.back-btn,
+.call-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: none;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.back-btn:hover,
+.call-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+}
+
+/* ——— CALL OVERLAY ——— */
+.call-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.remote-video {
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  border-radius: 14px;
+  background: #000;
+  object-fit: cover;
+  border: 1px solid #333;
+}
+
+.local-video {
+  width: 140px;
+  height: auto;
+  border-radius: 12px;
+  background: #000;
+  object-fit: cover;
+  border: 2px solid #FFC107;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.call-controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.call-controls button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  min-width: 80px;
+}
+
+.call-controls .mute,
+.call-controls .camera {
+  background: #666666;
+  color: white;
+}
+
+.call-controls .screen-share-start {
+  background: #4CAF50;
+  color: white;
+}
+
+.call-controls .screen-share-stop {
+  background: #FF9800;
+  color: white;
+}
+
+.call-controls .end {
+  background: #F44336;
+  color: white;
+}
+
+.call-controls button:hover {
+  opacity: 0.85;
+}
+
+/* ——— INCOMING CALL POPUP ——— */
+.incoming-call {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #121212;
+  border-radius: 14px;
+  padding: 1.5rem;
+  z-index: 1000;
+  text-align: center;
+  min-width: 300px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.incoming-call h3 {
+  font-size: 1.3rem;
+  color: #FFC107;
+  margin-bottom: 0.5rem;
+}
+
+.incoming-call p {
+  color: #CCCCCC;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.call-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.incoming-call .accept {
+  background: #4CAF50;
+  color: white;
+}
+
+.incoming-call .reject {
+  background: #F44336;
+  color: white;
+}
+
+.incoming-call button:hover {
+  opacity: 0.85;
+}
+
+/* ——— TYPING INDICATOR ——— */
+.typing {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  margin: 0 1.5rem 0.75rem;
+  background: #1E1E1E;
+  color: #9E9E9E;
+  border-radius: 16px;
+  font-size: 0.85rem;
+  animation: pulse 1.8s infinite;
+}
+
+/* ——— MESSAGES ——— */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: #0F0F0F;
+  scrollbar-width: thin;
+  scrollbar-color: #FFC107 transparent;
+}
+
+.messages::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages::-webkit-scrollbar-thumb {
+  background-color: #FFC107;
+  border-radius: 10px;
+  border: 2px solid transparent;
+}
+
+.message {
+  max-width: 75%;
+  padding: 0.85rem 1.1rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 18px;
+  position: relative;
+  word-wrap: break-word;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  animation: fadeIn 0.2s ease;
+}
+
+.message.me {
+  background: #FFC107;
+  color: #0F0F0F;
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+}
+
+.message.other {
+  background: #1E1E1E;
+  color: #FFFFFF;
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+}
+
+.ticks {
+  display: inline-block;
+  margin-left: 0.4rem;
+  vertical-align: middle;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.message.me .ticks {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+/* ——— INPUT AREA ——— */
+.chat-input-area {
+  display: flex;
+  padding: 1rem;
+  gap: 0.75rem;
+  background-color: #121212;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chat-input-area input {
+  flex: 1;
+  padding: 0.85rem 1.2rem;
+  background: #1E1E1E;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.chat-input-area input::placeholder {
+  color: #9E9E9E;
+}
+
+.chat-input-area input:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.1);
+  background: #252525;
+}
+
+.chat-input-area button {
+  padding: 0.85rem 1.4rem;
+  background: #FFC107;
+  color: #0F0F0F;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.chat-input-area button:hover {
+  background: #FFA000;
+  transform: translateY(-1px);
+}
+
+/* ——— ANIMATIONS ——— */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ——— OUTGOING CALL (CALLER WAITING) ——— */
+.outgoing-call {
+  position: fixed;
+  top: 14%;
+  right: 20px;
+  z-index: 1100;
+  background: #121212;
+  border: 2px solid #FFC107;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #fff;
+  min-width: 220px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Whiteboard wrapper removed - centering now handled by .whiteboard-overlay */
+
+.whiteboard-btn {
+  background: #FFC107;
+  color: #000;
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}

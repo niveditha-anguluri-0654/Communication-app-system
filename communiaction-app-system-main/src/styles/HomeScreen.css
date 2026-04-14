@@ -1,0 +1,100 @@
+/* src/styles/HomeScreen.css */
+.home-screen {
+  padding: 1.5rem;
+  max-width: 100%;
+  background-color: #0F0F0F;
+  color: #FFFFFF;
+  font-family: 'Open Sans', sans-serif; /* Added font-family */
+}
+
+.home-screen h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #FFC107;
+}
+
+.home-screen p {
+  color: #9E9E9E;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+}
+
+/* Search input — borderless, glassy */
+.home-screen .search {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.5rem;
+  background: #1E1E1E;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.home-screen .search::placeholder {
+  color: #9E9E9E;
+  opacity: 0.8;
+}
+
+.home-screen .search:focus {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(255, 193, 7, 0.1);
+  background: #252525;
+}
+
+/* User item — no white border, subtle divider */
+.home-screen .user-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  margin-bottom: 0.5rem;
+  background: #121212;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.home-screen .user-item:hover {
+  background: #1A1A1A;
+  transform: translateX(4px);
+}
+
+.home-screen .user-item > div:first-child {
+  flex: 1;
+  min-width: 0;
+  padding-right: 1rem;
+}
+
+.home-screen .user-item b {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-screen .user-item small {
+  font-size: 0.8rem;
+  color: #9E9E9E;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* Online status — consistent size & alignment */
+.home-screen .status-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px !important;
+  width: 18px;
+  height: 18px;
+}

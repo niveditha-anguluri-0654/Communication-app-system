@@ -1,0 +1,178 @@
+/* ==============================================
+   🌐 GLOBAL RESET + THEME VARIABLES
+   For: Yellow / Black / White Messenger App
+   Font: Open Sans (loaded in index.html)
+   Icons: Material Icons (loaded in index.html)
+   ============================================== */
+
+/* 1. CORE RESET — modern, accessible */
+
+html, body, #root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100%;
+  height: 100%;
+  background: #0F0F0F !important;
+  overflow-x: hidden;
+  border: none !important;
+  outline: none !important;
+}
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. THEME VARIABLES */
+:root {
+  /* Brand colors */
+  --yellow: #FFC107;
+  --yellow-dark: #FFA000;
+  --black-bg: #0F0F0F;
+  --black-surface: #1E1E1E;
+  --black-alt: #2D2D2D;
+  --white: #FFFFFF;
+  --gray-light: #EEEEEE;
+  --gray-mid: #9E9E9E;
+  --gray-dark: #666666;
+  --success: #4CAF50;
+  --danger: #F44336;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 1rem;      /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* 3. BASE ELEMENT STYLES */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--space-md);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0 0 var(--space-md);
+}
+
+a {
+  color: var(--yellow);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* 4. FORM CONTROLS BASE */
+input,
+button,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+input,
+textarea {
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  color: var(--white);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--gray-mid);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+button:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Focus ring for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* 5. UTILITY CLASSES (optional but helpful) */
+.text-center { text-align: center; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-2 { gap: var(--space-sm); }
+.gap-4 { gap: var(--space-md); }
+.p-4 { padding: var(--space-md); }
+.p-6 { padding: var(--space-lg); }
+.mt-2 { margin-top: var(--space-sm); }
+.mt-4 { margin-top: var(--space-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.bg-black { background-color: var(--black-bg); }
+.bg-surface { background-color: var(--black-surface); }
+.text-yellow { color: var(--yellow); }
+.text-gray { color: var(--gray-mid); }
+
+/* 6. RESPONSIVE */
+@media (max-width: 768px) {
+  :root {
+    --space-md: 0.875rem; /* 14px */
+    --space-lg: 1.25rem;  /* 20px */
+  }
+
+  body {
+    font-size: 15px;
+  }
+}
+
+/* 7. PREFER-REDUCED-MOTION */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
